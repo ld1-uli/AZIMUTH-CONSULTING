@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notre réseau de partenaires — AZIMUTH Consulting Sénégal</title>
+<style>
+  :root{
+    --navy: #0A2F5C;
+    --navy-deep: #082548;
+    --teal: #1FA9B4;
+    --gold: #F4B400;
+    --gold-dark: #DE9E00;
+    --ink: #12233B;
+    --slate: #5A6B84;
+    --line: #E3E8F0;
+    --bg: #F6F8FB;
+    --card: #FFFFFF;
+    --radius: 10px;
+    --ph-bg: #EEF1F6;
+    --ph-line: #B9C3D4;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body); color:var(--ink); background:var(--bg); line-height:1.55; -webkit-font-smoothing:antialiased;}
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; color:var(--navy-deep); line-height:1.15;}
+
+  .logo-slot{
+    width:120px; height:56px; border:2px dashed var(--ph-line); border-radius:8px;
+    background:repeating-linear-gradient(135deg, var(--ph-bg), var(--ph-bg) 8px, #E4E9F1 8px, #E4E9F1 16px);
+    display:flex; align-items:center; justify-content:center; font-size:.62rem; color:#8590A4; font-weight:700; text-align:center; padding:4px;
+  }
+  .partner-logo-slot{
+    width:76px; height:76px; flex-shrink:0;
+    border:2px dashed var(--ph-line); border-radius:10px; background:var(--ph-bg);
+    display:flex; align-items:center; justify-content:center; font-size:.6rem; color:#8590A4; font-weight:700; text-align:center; padding:4px;
+    overflow:hidden;
+  }
+  .partner-logo-slot img{width:100%; height:100%; object-fit:cover;}
+
+  /* Top bar + Header : un seul bloc fixe pour éviter tout chevauchement responsive */
+  .site-header-fixed{ position:fixed; top:0; left:0; right:0; z-index:60; }
+  .topbar{background:var(--navy-deep); color:#C9D5E8; font-size:.82rem;}
+  .topbar .wrap{display:flex; justify-content:space-between; align-items:center; padding:8px 24px; flex-wrap:wrap; gap:6px;}
+  .topbar-info{display:flex; gap:22px; flex-wrap:wrap;}
+  .topbar-social{display:flex; gap:10px; align-items:center;}
+  .topbar-social a{
+    width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.12);
+    display:flex; align-items:center; justify-content:center; font-size:.7rem;
+    transition:transform .25s ease, background-color .25s ease;
+  }
+  .topbar-social a:hover{ background:var(--gold); color:var(--navy-deep); transform:translateY(-2px) scale(1.08); }
+
+  /* Header */
+  header.main{
+    background:#fff; position:relative;
+    width:95%; max-width:1180px; margin:10px auto 0; border-radius:16px;
+    box-shadow:0 12px 32px rgba(8,37,72,.16);
+  }
+  header.main .wrap{display:flex; align-items:center; justify-content:space-between; padding:0 24px; gap:20px; height:88px; max-width:none;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-name{font-family:var(--font-display); font-weight:700; font-size:1.15rem; color:var(--navy-deep);}
+  .brand-logo{height:58px; width:auto; object-fit:contain;}
+  @media (max-width:640px){ .brand-logo{height:42px;} }
+  nav.primary ul{display:flex; gap:28px; font-weight:700; font-size:1rem; color:var(--navy);}
+  nav.primary a{padding:6px 2px; border-bottom:2px solid transparent; transition:border-color .25s ease, color .25s ease;}
+  nav.primary a:hover, nav.primary a.active{border-color:var(--gold); color:var(--navy-deep);}
+
+  /* Buttons: base + animations (cohérent avec la page d'accueil) */
+  button, .btn-gold, .btn-outline{
+    transition: transform .25s cubic-bezier(.4,.2,.2,1), box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn-gold{background:var(--gold); color:var(--navy-deep); font-weight:700; font-size:.88rem; padding:11px 22px; border-radius:24px; border:none; cursor:pointer;}
+  .btn-gold:hover{ background:var(--gold-dark); transform:translateY(-3px) scale(1.03); box-shadow:0 10px 22px rgba(244,180,0,.4); }
+  .btn-gold:active{ transform:translateY(0) scale(.96); box-shadow:0 4px 10px rgba(244,180,0,.3); }
+
+  .btn-outline{background:transparent; color:var(--navy); font-weight:700; font-size:.88rem; padding:11px 22px; border-radius:24px; border:1.5px solid var(--navy); cursor:pointer; display:inline-block;}
+  .btn-outline:hover{ background:var(--navy); color:#fff; transform:translateY(-3px) scale(1.03); box-shadow:0 10px 22px rgba(10,47,92,.3); }
+  .btn-outline:active{ transform:translateY(0) scale(.96); }
+
+  .menu-btn{
+    display:none; background:none; border:none; color:var(--navy); cursor:pointer; padding:8px;
+    border-radius:50%; transition:background-color .2s ease, transform .2s ease;
+  }
+  .menu-btn:hover{ background:#EEF3FA; transform:scale(1.08); }
+  .menu-btn:active{ transform:scale(.92); }
+  .menu-btn svg{width:26px; height:26px;}
+  #mobile-menu{
+    display:flex; flex-direction:column; gap:2px; background:var(--navy-deep); border-radius:0 0 16px 16px;
+    padding:0 20px; max-height:0; overflow:hidden; opacity:0;
+    transition:max-height .35s ease, opacity .3s ease, padding .35s ease;
+  }
+  #mobile-menu.open{ max-height:420px; opacity:1; padding:10px 20px 20px; }
+  #mobile-menu a{
+    color:#fff; font-weight:700; font-size:.95rem; padding:10px 4px; border-bottom:1px solid rgba(255,255,255,.1);
+    transition:padding-left .2s ease, color .2s ease;
+  }
+  #mobile-menu a:hover{ padding-left:10px; color:var(--gold); }
+  #mobile-menu .mobile-cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background:#fff; color:var(--navy-deep); font-weight:700; font-size:.9rem;
+    padding:11px 18px; border-radius:12px; margin-top:12px; border-bottom:none;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  #mobile-menu .mobile-cta:hover{ transform:translateY(-2px); box-shadow:0 8px 16px rgba(0,0,0,.25); }
+  @media (max-width:980px){ nav.primary, header.main .btn-gold{display:none;} .menu-btn{display:inline-flex;} }
+  @media (max-width:640px){
+    .topbar-social{display:none;}
+    .topbar .wrap{justify-content:center; padding:8px 14px;}
+    .topbar-info{gap:10px; font-size:.7rem; justify-content:center;}
+    header.main .wrap{height:72px;}
+  }
+
+  /* Page hero — bannière avec image de fond, cohérente avec l'accueil (inspiré de doma-consulting.com) */
+  .page-hero{
+    position:relative; padding:196px 0 64px;
+    background:
+      linear-gradient(180deg, rgba(8,37,72,.78) 0%, rgba(8,37,72,.6) 55%, rgba(8,37,72,.88) 100%),
+      url('https://commons.wikimedia.org/wiki/Special:FilePath/Elshitsa-open-pit-copper-mine.jpg') center/cover no-repeat;
+  }
+  @media (max-width:640px){
+    .page-hero{padding:220px 0 50px;}
+    .page-hero h1{font-size:1.7rem;}
+  }
+  .eyebrow{color:var(--gold); font-weight:700; font-size:.78rem; letter-spacing:.09em; text-transform:uppercase; display:flex; align-items:center; gap:8px; margin-bottom:14px;}
+  .eyebrow::before{content:""; width:22px; height:2px; background:#fff;}
+  .page-hero h1{color:#fff;}
+  .page-hero p{color:#DCE6F5; font-size:1.03rem; max-width:640px; margin-top:14px;}
+  .back-link{display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:.85rem; color:#fff; margin-bottom:18px; opacity:.9; transition:opacity .2s ease, gap .2s ease;}
+  .back-link:hover{ opacity:1; gap:10px; }
+
+  /* Partner grid */
+  .network-directory{padding:60px 0 90px;}
+  .partner-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .partner-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; display:flex; flex-direction:column; gap:14px;
+    box-shadow:0 1px 2px rgba(16,32,64,.04); transition:box-shadow .25s ease, transform .25s ease;
+  }
+  .partner-card:hover{ box-shadow:0 12px 28px rgba(16,32,64,.12); transform:translateY(-4px); }
+  .partner-head{display:flex; align-items:center; gap:14px;}
+  .partner-head h3{font-size:1.05rem;}
+  .partner-tag{
+    display:inline-block; font-size:.72rem; font-weight:700; color:var(--navy);
+    background:#E7F0FB; padding:3px 10px; border-radius:20px; width:fit-content;
+  }
+  .partner-facts{font-size:.83rem; color:var(--slate); display:flex; flex-direction:column; gap:6px; border-top:1px dashed var(--line); padding-top:12px;}
+  .partner-facts b{color:var(--ink); font-weight:600;}
+  .partner-desc{font-size:.85rem; color:var(--slate); font-style:italic;}
+  .fill-note{
+    background:#FFF7E0; border:1px dashed var(--gold-dark); color:#7A5A00; font-size:.78rem;
+    padding:14px 18px; border-radius:8px; margin-bottom:36px; max-width:760px;
+  }
+
+  /* Footer (compact) */
+  footer{background:var(--navy-deep); color:#B9C7DE; padding:44px 0 20px;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  footer a.footlink{color:#fff; font-weight:700; font-size:.85rem; transition:color .2s ease, padding-left .2s ease;}
+  footer a.footlink:hover{ color:var(--gold); padding-left:4px; }
+  .foot-bottom{text-align:center; font-size:.8rem; color:#8EA0BE; margin-top:24px;}
+
+  @media (max-width:980px){ .partner-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .partner-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div class="site-header-fixed">
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-info">
+      <span>📍 Dakar-Yoff, Sénégal</span>
+      <span>📞 +221 77 784 76 14</span>
+      <span>✉️ azmc.sn1@gmail.com</span>
+    </div>
+    <div class="topbar-social">
+      <span style="font-size:.78rem; margin-right:4px;">Suivez-nous :</span>
+     
+      <a href="https://www.linkedin.com/company/azimuth-consulting-sarl/" aria-label="LinkedIn">in</a>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap">
+    <div class="brand">
+      <img src="azimuth logo.jpeg" alt="Logo Azimuth Consulting Sénégal" class="brand-logo">
+    </div>
+    <nav class="primary">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#secteurs">Secteurs</a></li>
+        <li><a href="index.html#reseau">Réseau</a></li>
+        <li><a href="index.html#references">Références</a></li>
+      </ul>
+    </nav>
+    <a href="devis.html"><button class="btn-gold"> Obtenir un devis</button></a>
+    <button id="menu-btn" class="menu-btn" aria-label="Ouvrir le menu">
+      <svg id="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="index.html#apropos">À propos</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#secteurs">Secteurs</a>
+    <a href="index.html#reseau">Réseau</a>
+    <a href="index.html#references">Références</a>
+    <a href="devis.html" class="mobile-cta">Obtenir un devis →</a>
+</header>
+</div>
+
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="wrap">
+    <a href="index.html" class="back-link">← Retour à l'accueil</a>
+    <div class="eyebrow">Notre réseau</div>
+    <h1 style="font-size:2.2rem;">Nos partenaires nationaux et internationaux</h1>
+    <p>AZIMUTH Consulting s'appuie sur un réseau de partenaires spécialisés dans l'exploration, le conseil et les services géologiques pour offrir des solutions complètes à ses clients.</p>
+  </div>
+</section>
+
+<!-- ============ PARTNER DIRECTORY ============ -->
+<section class="network-directory">
+  <div class="wrap">
+
+    <div class="partner-grid">
+
+      <div class="partner-card">
+        <div class="partner-head">
+          <div class="partner-logo-slot"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3f-YiDFHOTbLaecM3uAAZasZWVlblTxNlMFLXk5mobA&s=10" alt=""></div>
+          <div>
+            <h3>Birima Gold Resources</h3>
+            <span class="partner-tag">Partenaire</span>
+          </div>
+        </div>
+        <p class="partner-desc">Société internationale de conseil en exploration minérale, spécialisée sur l'Afrique de l'Ouest (géologie, géochimie, forage et contrôle qualité).</p>
+        <div class="partner-facts">
+          <span><b>Secteur :</b> Conseil en exploration aurifère / minérale</span>
+          <span><b>Pays :</b> Sénégal (projets en Afrique de l'Ouest)</span>
+          <span><b>Contact / site web :</b> pas de site officiel identifié — <a href="https://www.linkedin.com/in/birima-gold-resources-consulting-043333210/" target="_blank" rel="noopener" style="color:var(--navy); text-decoration:underline;">page LinkedIn</a></span>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-head">
+          <div class="partner-logo-slot"><img src="https://image.pitchbook.com/E5YFYhOlZV6ciYgFGto1fmCGCO31605444001325_200x200" alt=""></div>
+          <div>
+            <h3>Benro / Benro Explorer</h3>
+            <span class="partner-tag">Partenaire</span>
+          </div>
+        </div>
+        <p class="partner-desc">Aucune source publique fiable trouvée correspondant précisément à cette entreprise sous ce nom.</p>
+        <div class="partner-facts">
+          <span><b>Secteur :</b> non trouvé publiquement (ex. exploration minière)</span>
+          <span><b>Pays :</b> non trouvé publiquement</span>
+          <span><b>Contact / site web :</b> non trouvé publiquement — à renseigner directement</span>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-head">
+          <div class="partner-logo-slot"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxAJcA_dKQ5cSA2BKrKepwJwnCg4ddZpBMpqZl7jo6LA&s=10" alt=""></div>
+          <div>
+            <h3>Deca-Consulting and Services</h3>
+            <span class="partner-tag">Partenaire</span>
+          </div>
+        </div>
+        <p class="partner-desc">Aucune source publique fiable trouvée correspondant précisément à cette entreprise sous ce nom.</p>
+        <div class="partner-facts">
+          <span><b>Secteur :</b> non trouvé publiquement (ex. conseil &amp; services miniers)</span>
+          <span><b>Pays :</b> non trouvé publiquement</span>
+          <span><b>Contact / site web :</b> non trouvé publiquement — à renseigner directement</span>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-head">
+          <div class="partner-logo-slot"><img src="DOMA.JPG.png" alt=""></div>
+          <div>
+            <h3>Doma Consulting &amp; Management</h3>
+            <span class="partner-tag">Partenaire</span>
+          </div>
+        </div>
+        <p class="partner-desc">Entreprise ivoirienne multisectorielle fondée en mai 2020, active dans les mines &amp; carrières, le BTP, le transport et la formation.</p>
+        <div class="partner-facts">
+          <span><b>Secteur :</b> Mines &amp; Carrières, BTP, Transport, Formation</span>
+          <span><b>Pays :</b> Côte d'Ivoire (Abidjan)</span>
+          <span><b>Contact / site web :</b> <a href="https://doma-consulting.com" target="_blank" rel="noopener" style="color:var(--navy); text-decoration:underline;">doma-consulting.com</a> — +225 07 77 72 37 47 — contact@doma-consultng.com</span>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-head">
+          <div class="partner-logo-slot"><img src="Screenshot 2026-07-21 181232.png" alt=""></div>
+          <div>
+            <h3>Marex Geo Services</h3>
+            <span class="partner-tag">Partenaire</span>
+          </div>
+        </div>
+        <p class="partner-desc">Aucune source publique fiable trouvée correspondant précisément à cette entreprise sous ce nom (à ne pas confondre avec le groupe financier « Marex »).</p>
+        <div class="partner-facts">
+          <span><b>Secteur :</b> non trouvé publiquement (ex. services géologiques)</span>
+          <span><b>Pays :</b> non trouvé publiquement</span>
+          <span><b>Contact / site web :</b> non trouvé publiquement — à renseigner directement</span>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-head">
+          <div class="partner-logo-slot"><img src="https://media.licdn.com/dms/image/v2/D4D16AQHxY6eM7O9VfQ/profile-displaybackgroundimage-shrink_200_800/B4DZXEFb0_HYAU-/0/1742751515159?e=2147483647&v=beta&t=tpFmpWIhz6PQ27CtDUXTLOy9Zt_bwFHQyk6SUI1bD6U" alt=""></div>
+          <div>
+            <h3>Mamelles Geo Services</h3>
+            <span class="partner-tag">Partenaire</span>
+          </div>
+        </div>
+        <p class="partner-desc">Une page LinkedIn "Mamelles GeoServices MGS" existe, mais son contenu est trop limité pour confirmer qu'il s'agit bien de la même entreprise — à vérifier.</p>
+        <div class="partner-facts">
+          <span><b>Secteur :</b> non confirmé (ex. services géologiques)</span>
+          <span><b>Pays :</b> non confirmé</span>
+          <span><b>Contact / site web :</b> piste non confirmée — <a href="https://www.linkedin.com/in/mamelles-geoservices-mgs-263724201/" target="_blank" rel="noopener" style="color:var(--navy); text-decoration:underline;">profil LinkedIn</a></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <span style="font-size:.85rem;">© 2024 AZIMUTH Consulting - Sénégal. Tous droits réservés.</span>
+    <a href="index.html" class="footlink">← Retour à l'accueil</a>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    const isOpen = mobileMenu.classList.contains('open');
+    iconOpen.style.display = isOpen ? 'none' : 'block';
+    iconClose.style.display = isOpen ? 'block' : 'none';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    iconOpen.style.display = 'block';
+    iconClose.style.display = 'none';
+  }));
+</script>
+
+</body>
+</html>

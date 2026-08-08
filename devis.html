@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demande de devis — AZIMUTH Consulting Sénégal</title>
+<style>
+  :root{
+    --navy: #0A2F5C;
+    --navy-deep: #082548;
+    --teal: #1FA9B4;
+    --gold: #F4B400;
+    --gold-dark: #DE9E00;
+    --ink: #12233B;
+    --slate: #5A6B84;
+    --line: #E3E8F0;
+    --bg: #F6F8FB;
+    --card: #FFFFFF;
+    --radius: 10px;
+    --ph-line: #B9C3D4;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body); color:var(--ink); background:var(--bg); line-height:1.55; -webkit-font-smoothing:antialiased;}
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; color:var(--navy-deep); line-height:1.15;}
+
+  /* Top bar + Header : un seul bloc fixe pour éviter tout chevauchement responsive */
+  .site-header-fixed{ position:fixed; top:0; left:0; right:0; z-index:60; }
+  .topbar{background:var(--navy-deep); color:#C9D5E8; font-size:.82rem;}
+  .topbar .wrap{display:flex; justify-content:space-between; align-items:center; padding:8px 24px; flex-wrap:wrap; gap:6px;}
+  .topbar-info{display:flex; gap:22px; flex-wrap:wrap;}
+  .topbar-social{display:flex; gap:10px; align-items:center;}
+  .topbar-social a{
+    width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.12);
+    display:flex; align-items:center; justify-content:center; font-size:.7rem;
+    transition:transform .25s ease, background-color .25s ease;
+  }
+  .topbar-social a:hover{ background:var(--gold); color:var(--navy-deep); transform:translateY(-2px) scale(1.08); }
+
+  /* Header */
+  header.main{
+    background:#fff; position:relative;
+    width:95%; max-width:1180px; margin:10px auto 0; border-radius:16px;
+    box-shadow:0 12px 32px rgba(8,37,72,.16);
+  }
+  header.main .wrap{display:flex; align-items:center; justify-content:space-between; padding:0 24px; gap:20px; height:88px; max-width:none;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-logo{height:58px; width:auto; object-fit:contain;}
+  @media (max-width:640px){ .brand-logo{height:42px;} }
+  nav.primary ul{display:flex; gap:28px; font-weight:700; font-size:1rem; color:var(--navy);}
+  nav.primary a{padding:6px 2px; border-bottom:2px solid transparent; transition:border-color .25s ease, color .25s ease;}
+  nav.primary a:hover, nav.primary a.active{border-color:var(--gold); color:var(--navy-deep);}
+
+  /* Buttons */
+  button, .btn-gold, .btn-outline{
+    transition: transform .25s cubic-bezier(.4,.2,.2,1), box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn-gold{background:var(--gold); color:var(--navy-deep); font-weight:700; font-size:.88rem; padding:11px 22px; border-radius:24px; border:none; cursor:pointer;}
+  .btn-gold:hover{ background:var(--gold-dark); transform:translateY(-3px) scale(1.03); box-shadow:0 10px 22px rgba(244,180,0,.4); }
+  .btn-gold:active{ transform:translateY(0) scale(.96); box-shadow:0 4px 10px rgba(244,180,0,.3); }
+  .btn-outline{background:transparent; color:var(--navy); font-weight:700; font-size:.88rem; padding:11px 22px; border-radius:24px; border:1.5px solid var(--navy); cursor:pointer; display:inline-block;}
+  .btn-outline:hover{ background:var(--navy); color:#fff; transform:translateY(-3px) scale(1.03); box-shadow:0 10px 22px rgba(10,47,92,.3); }
+  .btn-outline:active{ transform:translateY(0) scale(.96); }
+
+  .menu-btn{
+    display:none; background:none; border:none; color:var(--navy); cursor:pointer; padding:8px;
+    border-radius:50%; transition:background-color .2s ease, transform .2s ease;
+  }
+  .menu-btn:hover{ background:#EEF3FA; transform:scale(1.08); }
+  .menu-btn:active{ transform:scale(.92); }
+  .menu-btn svg{width:26px; height:26px;}
+  #mobile-menu{
+    display:flex; flex-direction:column; gap:2px; background:var(--navy-deep); border-radius:0 0 16px 16px;
+    padding:0 20px; max-height:0; overflow:hidden; opacity:0;
+    transition:max-height .35s ease, opacity .3s ease, padding .35s ease;
+  }
+  #mobile-menu.open{ max-height:420px; opacity:1; padding:10px 20px 20px; }
+  #mobile-menu a{
+    color:#fff; font-weight:700; font-size:.95rem; padding:10px 4px; border-bottom:1px solid rgba(255,255,255,.1);
+    transition:padding-left .2s ease, color .2s ease;
+  }
+  #mobile-menu a:hover{ padding-left:10px; color:var(--gold); }
+  #mobile-menu .mobile-cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background:#fff; color:var(--navy-deep); font-weight:700; font-size:.9rem;
+    padding:11px 18px; border-radius:12px; margin-top:12px; border-bottom:none;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  #mobile-menu .mobile-cta:hover{ transform:translateY(-2px); box-shadow:0 8px 16px rgba(0,0,0,.25); }
+  @media (max-width:980px){ nav.primary, header.main .btn-gold{display:none;} .menu-btn{display:inline-flex;} }
+  @media (max-width:640px){
+    .topbar-social{display:none;}
+    .topbar .wrap{justify-content:center; padding:8px 14px;}
+    .topbar-info{gap:10px; font-size:.7rem; justify-content:center;}
+    header.main .wrap{height:72px;}
+  }
+
+  /* Page hero */
+  .page-hero{
+    position:relative; padding:196px 0 64px;
+    background:
+      linear-gradient(180deg, rgba(8,37,72,.78) 0%, rgba(8,37,72,.6) 55%, rgba(8,37,72,.88) 100%),
+      url('https://commons.wikimedia.org/wiki/Special:FilePath/Mining%20quarry%20with%20special%20equipment.%20(Unsplash).jpg') center/cover no-repeat;
+  }
+  .eyebrow{color:var(--gold); font-weight:700; font-size:.78rem; letter-spacing:.09em; text-transform:uppercase; display:flex; align-items:center; gap:8px; margin-bottom:14px;}
+  .eyebrow::before{content:""; width:22px; height:2px; background:#fff;}
+  .page-hero h1{color:#fff; font-size:2.2rem;}
+  .page-hero p{color:#DCE6F5; font-size:1.03rem; max-width:640px; margin-top:14px;}
+  .back-link{display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:.85rem; color:#fff; margin-bottom:18px; opacity:.9; transition:opacity .2s ease, gap .2s ease;}
+  .back-link:hover{ opacity:1; gap:10px; }
+
+  @media (max-width:640px){
+    .page-hero{padding:220px 0 50px;}
+    .page-hero h1{font-size:1.7rem;}
+  }
+
+  /* Quote section */
+  .quote-section{padding:60px 0 90px;}
+  .quote-layout{display:grid; grid-template-columns:1fr 1.3fr; gap:44px; align-items:start;}
+
+  .quote-info{background:var(--navy-deep); color:#DCE6F5; border-radius:var(--radius); padding:32px 28px;}
+  .quote-info h3{color:#fff; font-size:1.15rem; margin-bottom:12px;}
+  .quote-info p{font-size:.88rem; color:#B9C7DE; margin-bottom:24px;}
+  .quote-info ul{display:flex; flex-direction:column; gap:16px; margin-bottom:26px;}
+  .quote-info li{display:flex; gap:12px; align-items:flex-start; font-size:.86rem;}
+  .quote-info li .ic{
+    width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.1); color:var(--gold);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem;
+  }
+  .quote-steps{border-top:1px dashed rgba(255,255,255,.2); padding-top:20px;}
+  .quote-steps li{counter-increment:step; position:relative; padding-left:2px; font-size:.85rem; color:#DCE6F5; margin-bottom:14px; display:flex; gap:10px;}
+  .quote-steps li span.num{
+    width:22px; height:22px; border-radius:50%; background:var(--gold); color:var(--navy-deep);
+    font-weight:700; font-size:.75rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+
+  .quote-form{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px 28px; box-shadow:0 1px 2px rgba(16,32,64,.04);
+  }
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px;}
+  .field{display:flex; flex-direction:column; gap:6px; margin-bottom:18px;}
+  .field label{font-size:.82rem; font-weight:700; color:var(--navy-deep);}
+  .field input, .field select, .field textarea{
+    border:1.5px solid var(--line); border-radius:8px; padding:11px 14px; font-family:var(--font-body);
+    font-size:.9rem; color:var(--ink); outline:none; transition:border-color .2s ease, box-shadow .2s ease; background:#fff;
+    width:100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--teal); box-shadow:0 0 0 3px rgba(31,169,180,.15);
+  }
+  .field textarea{resize:vertical; min-height:120px;}
+  .checkbox-row{display:flex; align-items:flex-start; gap:10px; font-size:.8rem; color:var(--slate); margin-bottom:22px;}
+  .checkbox-row input{margin-top:3px; flex-shrink:0;}
+  .submit-btn{
+    width:100%; background:var(--gold); color:var(--navy-deep); font-weight:700; font-size:.95rem;
+    padding:14px 22px; border-radius:24px; border:none; cursor:pointer;
+    transition:transform .25s cubic-bezier(.4,.2,.2,1), box-shadow .25s ease, background-color .25s ease;
+  }
+  .submit-btn:hover{ background:var(--gold-dark); transform:translateY(-3px) scale(1.01); box-shadow:0 12px 26px rgba(244,180,0,.4); }
+  .submit-btn:active{ transform:translateY(0) scale(.98); }
+  .form-note{font-size:.76rem; color:var(--slate); text-align:center; margin-top:14px;}
+
+  /* Footer (compact) */
+  footer{background:var(--navy-deep); color:#B9C7DE; padding:44px 0 20px;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  footer a.footlink{color:#fff; font-weight:700; font-size:.85rem; transition:color .2s ease, padding-left .2s ease;}
+  footer a.footlink:hover{ color:var(--gold); padding-left:4px; }
+  .foot-bottom{text-align:center; font-size:.8rem; color:#8EA0BE; margin-top:24px;}
+
+  @media (max-width:900px){
+    .quote-layout{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){
+    .quote-section{padding:44px 0 60px;}
+    .quote-info, .quote-form{padding:24px 18px;}
+    footer .wrap{flex-direction:column; text-align:center; gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR + HEADER (bloc fixe unique) ============ -->
+<div class="site-header-fixed">
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-info">
+      <span>📍 Dakar-Yoff, Sénégal</span>
+      <span>📞 +221 77 784 76 14</span>
+      <span>✉️ azmc.sn1@gmail.com</span>
+    </div>
+    <div class="topbar-social">
+      <span style="font-size:.78rem; margin-right:4px;">Suivez-nous :</span>
+     
+      <a href="https://www.linkedin.com/company/azimuth-consulting-sarl/" aria-label="LinkedIn">in</a>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap">
+    <div class="brand">
+      <img src="azimuth logo.jpeg" alt="Logo Azimuth Consulting Sénégal" class="brand-logo">
+    </div>
+    <nav class="primary">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#secteurs">Secteurs</a></li>
+        <li><a href="index.html#reseau">Réseau</a></li>
+        <li><a href="index.html#references">Références</a></li>
+      </ul>
+    </nav>
+    <a href="devis.html"><button class="btn-gold"> Obtenir un devis</button></a>
+    <button id="menu-btn" class="menu-btn" aria-label="Ouvrir le menu">
+      <svg id="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="index.html#apropos">À propos</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#secteurs">Secteurs</a>
+    <a href="index.html#reseau">Réseau</a>
+    <a href="index.html#references">Références</a>
+    <a href="devis.html" class="mobile-cta">Obtenir un devis →</a>
+</header>
+</div>
+
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="wrap">
+    <a href="index.html" class="back-link">← Retour à l'accueil</a>
+    <div class="eyebrow">Demande de devis</div>
+    <h1>Obtenez un devis personnalisé pour votre projet</h1>
+    <p>Décrivez-nous votre besoin — étude, exploration, ingénierie, gestion des données, assurance qualité ou modélisation — et notre équipe vous recontacte avec une proposition adaptée.</p>
+  </div>
+</section>
+
+<!-- ============ QUOTE SECTION ============ -->
+<section class="quote-section" id="formulaire-devis">
+  <div class="wrap">
+    <div class="quote-layout">
+
+      <!-- Info column -->
+      <div class="quote-info">
+        <h3>Pourquoi nous contacter ?</h3>
+        <p>Une équipe d'experts sénégalais, plus de 100 projets réalisés, et un accompagnement sur mesure du diagnostic à la mise en œuvre.</p>
+        <ul>
+          <li><span class="ic">📞</span><span>+221 77 784 76 14</span></li>
+          <li><span class="ic">✉️</span><span>azmc.sn1@gmail.com</span></li>
+          <li><span class="ic">📍</span><span>Building 262 D, Lot Dilly Mbaye, Dakar-Yoff, Sénégal</span></li>
+        </ul>
+        <ul class="quote-steps">
+          <li><span class="num">1</span><span>Vous décrivez votre projet dans le formulaire</span></li>
+          <li><span class="num">2</span><span>Notre équipe technique analyse votre demande</span></li>
+          <li><span class="num">3</span><span>Nous vous recontactons sous 48h avec une proposition</span></li>
+        </ul>
+      </div>
+
+      <!-- Form column -->
+      <form class="quote-form" id="quoteForm" action="https://formsubmit.co/azmc.sn1@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nouvelle demande de devis — AZIMUTH Consulting">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="form-row">
+          <div class="field">
+            <label for="nom">Nom complet *</label>
+            <input type="text" id="nom" name="Nom complet" required placeholder="Votre nom">
+          </div>
+          <div class="field">
+            <label for="entreprise">Entreprise / organisation</label>
+            <input type="text" id="entreprise" name="Entreprise" placeholder="Nom de votre société">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="Email" required placeholder="vous@exemple.com">
+          </div>
+          <div class="field">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="Téléphone" placeholder="+221 ...">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="service">Service concerné *</label>
+          <select id="service" name="Service" required>
+            <option value="" disabled selected>Sélectionnez un service</option>
+            <option>Études &amp; Conseils</option>
+            <option>Exploration</option>
+            <option>Ingénierie</option>
+            <option>Gestion des données</option>
+            <option>Assurance Qualité</option>
+            <option>Modélisation &amp; Estimation</option>
+            <option>Autre / plusieurs services</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="delai">Délai souhaité</label>
+            <select id="delai" name="Délai souhaité">
+              <option value="" disabled selected>Sélectionnez une option</option>
+              <option>Urgent (moins de 2 semaines)</option>
+              <option>1 à 3 mois</option>
+              <option>3 à 6 mois</option>
+              <option>Plus de 6 mois / à définir</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Budget estimatif (optionnel)</label>
+            <input type="text" id="budget" name="Budget estimatif" placeholder="Ex. 5 000 000 FCFA">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description du projet *</label>
+          <textarea id="description" name="Description du projet" required placeholder="Décrivez votre projet, la localisation, et vos objectifs..."></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" required>
+          <span>J'accepte que ces informations soient utilisées par AZIMUTH Consulting pour me recontacter au sujet de ma demande de devis.</span>
+        </label>
+
+        <button type="submit" class="submit-btn">Envoyer ma demande de devis</button>
+        <p class="form-note">Votre demande est envoyée directement à AZIMUTH Consulting, sans ouvrir votre messagerie.</p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <span style="font-size:.85rem;">© 2024 AZIMUTH Consulting - Sénégal. Tous droits réservés.</span>
+    <a href="index.html" class="footlink">← Retour à l'accueil</a>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    const isOpen = mobileMenu.classList.contains('open');
+    iconOpen.style.display = isOpen ? 'none' : 'block';
+    iconClose.style.display = isOpen ? 'block' : 'none';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    iconOpen.style.display = 'block';
+    iconClose.style.display = 'none';
+  }));
+
+  // Envoi silencieux via FormSubmit (aucun backend à héberger) + message de confirmation
+  const quoteForm = document.getElementById('quoteForm');
+  quoteForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const submitBtn = quoteForm.querySelector('.submit-btn');
+    const originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours...';
+
+    fetch('https://formsubmit.co/ajax/azmc.sn1@gmail.com', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(quoteForm)
+    })
+    .then(res => res.json())
+    .then(() => {
+      quoteForm.innerHTML = '<div style="text-align:center; padding:30px 10px;">' +
+        '<div style="font-size:2rem; margin-bottom:10px;">✅</div>' +
+        '<h3 style="margin-bottom:10px;">Demande envoyée !</h3>' +
+        '<p style="color:var(--slate); font-size:.9rem;">Merci, nous avons bien reçu votre demande de devis. Notre équipe vous recontacte sous 48h.</p>' +
+        '</div>';
+    })
+    .catch(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+      alert("L'envoi a échoué. Vérifiez votre connexion internet et réessayez, ou contactez-nous directement au +221 77 784 76 14.");
+    });
+  });
+</script>
+
+</body>
+</html>
